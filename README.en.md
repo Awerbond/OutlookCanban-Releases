@@ -11,14 +11,14 @@ Kanban boards and projects inside classic Outlook for Windows. Turn emails into 
 
 **[Download OutlookCanban-Setup.exe](https://github.com/Awerbond/OutlookCanban-Releases/releases/latest/download/OutlookCanban-Setup.exe)** · [All releases](https://github.com/Awerbond/OutlookCanban-Releases/releases) · [Report an issue](https://github.com/Awerbond/OutlookCanban-Releases/issues)
 
-[Requirements](#system-requirements) · [Installation](#installation) · [Quick start](#quick-start) · [Projects and boards](#projects-and-boards) · [Columns](#columns) · [Cards](#cards) · [Search](#search-and-filters) · [Settings](#settings) · [Backups](#backups) · [Updates](#updates) · [Troubleshooting](#troubleshooting)
+[Requirements](#system-requirements) · [Installation](#installation) · [Quick start](#quick-start) · [Projects and boards](#projects-and-boards) · [Columns](#columns) · [Cards](#cards) · [Search](#search-and-filters) · [Settings](#settings) · [Export and import](#export-and-import) · [Backups](#backups) · [Updates](#updates) · [Troubleshooting](#troubleshooting)
 
 > [!WARNING]
 > Back up your Outlook data and any existing OutlookCanban boards before installing or updating. OutlookCanban is provided as is. The author disclaims liability for consequences of its use to the extent permitted by applicable law. See the [license](LICENSE.md).
 
 ![Kanban board with four columns, email cards, manual cards, colored tags, and attachment indicators](images/en/board.png)
 
-Screenshots show the English add-in with its own demo workspace of 24 emails and 12 manual cards. The classic Outlook ribbon and folders follow the host Office language.
+Screenshots show version 0.6.0 of the English add-in with its own demo workspace of 24 emails and 12 manual cards. The classic Outlook ribbon and folders follow the host Office language.
 
 ## System requirements
 
@@ -84,7 +84,7 @@ The initial columns are **New**, **In progress**, **Waiting**, and **Done**. Cus
 
 Right-click a column heading and select **Column properties…**. Use the **Column** tab to change the name, color, and card count. **Reset header** restores the default color and enables the count while keeping the name.
 
-Use **New card appearance** to set default tags, emoji, background, and marker color for new cards. **Reset card appearance** clears the column template and field text settings. Select **Save** to apply the changes.
+Use **New card appearance** to set default tags, emoji, background, and marker color for new cards. **Reset card appearance** clears the column template and field text settings. Select **Save** to apply the changes. **Apply to existing cards** also replaces their appearance and tags while preserving card content and comments.
 
 ![Column name, heading color, and card count settings](images/en/column.png)
 
@@ -104,11 +104,11 @@ Use **New card appearance** to set default tags, emoji, background, and marker c
 | | Email card | Manual card |
 | --- | --- | --- |
 | **Create** | Use the ribbon, click a column heading, or drag from the Outlook message list | Choose **Create card…**, open a column’s context menu, or double-click empty space in a column |
-| **Fields** | Sender, subject, date or time, email preview, and paperclip if the message has an attachment | Subject, sender or author, date and time, and description |
-| **Appearance** | Styled like the Outlook message list | Light gray by default, with the subject and author in bold. Change the background in settings. |
+| **Fields** | Sender, subject, date or time, email preview, and paperclip if the message has an attachment | Task, subject, date and time, and multiline description |
+| **Appearance** | Styled like the Outlook message list | Light gray by default, with the task and subject in bold. Change the background in settings. |
 | **Double-click or Enter** | Open the original message | Open card properties |
 
-When creating a card from the toolbar, choose a destination column. Opening the dialog from a column preselects it. The properties window identifies a standalone task as a **Manual card**. Use **Save** to apply changes or **Cancel** to close.
+When creating a card from the toolbar, choose a destination column. Opening the dialog from a column preselects it. The properties window identifies a standalone task as a **Manual card**. Fill in **Task** or **Subject** to save. Descriptions and comments support line breaks. Use **Cancel** to close.
 
 ![Manual card properties with subject, author, date, and description](images/en/card.png)
 
@@ -149,7 +149,7 @@ In the **Comments** tab, select **Add comment**, **Edit**, or **Delete**. Commen
 
 ## Search and filters
 
-Search matches the subject, sender or author, tags, comments, and manual card descriptions. **Esc** clears text in the search box. **Reset** clears the query and filters.
+Search matches the subject, sender or task, tags, comments, and manual card descriptions. **Esc** clears text in the search box. **Reset** clears the query and filters.
 
 ![Filters for column, mailbox, marker color, date range, and tags](images/en/filters.png)
 
@@ -181,6 +181,20 @@ Select **Settings…** on the board toolbar.
 | **Language (after restart)** | Choose System language, Russian, or English. Automatic mode uses English for an English system language and Russian otherwise. Restart Outlook after changing it. Saved names stay as entered. |
 | **Restore defaults** | Reset the display settings. |
 | **Apply** and **Cancel** | Save or discard settings changes. Restoring from JSON requires separate confirmation. |
+
+## Export and import
+
+- Use **Export** next to **Projects and boards…** for the current board, or use it in the column header’s context menu for one column. Choose **To Excel…** or **To JSON…**.
+- Excel uses a separate sheet for each column. The export includes cards hidden by search or filters. The suggested file name includes project, board, selected column if applicable, and the local timestamp. Example — `Project_Board_Column_20261129_200000.xlsx`.
+- **Import from JSON…** on the board toolbar replaces the board’s columns, cards, and tag catalog after confirmation. Create a separate board first if you want a separate register.
+- **Import from JSON…** in a column header’s menu appends cards to that column. It keeps the column’s settings and existing cards. A manual card already in another column is copied once into the destination column.
+
+Use an OutlookCanban export or a simple UTF‑8 JSON file. For a column, use `{"cards":[{"task":"Review document","description":"File: example.pdf"}]}`. For a board, use `{"columns":[{"name":"To review","cards":[{"task":"Review document"}]}]}`. Each card needs a **Task** (`task`) or **Subject** (`subject`).
+
+> [!IMPORTANT]
+> For powers of attorney and other confidential documents, use local AI where possible. Verify that it processes the files on your computer and sends no documents, extracted data, or prompts to external services.
+
+[Copy-ready prompts for column and board imports](JSON-import-prompts.en.txt)
 
 ## Backups
 

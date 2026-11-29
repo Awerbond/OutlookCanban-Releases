@@ -1,0 +1,23 @@
+Prompts for importing documents into OutlookCanban
+
+For powers of attorney and other confidential documents, use local AI where possible. Verify that the tool keeps the original documents, extracted text, and prompts on your computer. An exported JSON file may also contain confidential information.
+
+1. Create cards for one column
+
+Read the power-of-attorney documents in [folder path]. Create Powers-of-attorney.json in UTF-8, with one manual card per document. Use this structure with real values from the files:
+
+{"cards":[{"id":"af815a0e-476f-4742-984f-463be0196d7e","task":"Power of attorney No. 12","subject":"Representation","description":"File: 12.pdf\nIssue date: 2026-02-10\nExpiry date: 2026-12-31\nPowers: submit documents","date":"2026-12-31","tags":["Powers of attorney"],"comments":["Check whether the original is available"]}]}
+
+Fill in task or subject. In description, include the source file name, explicit dates, and a short summary of the powers. Use date in YYYY-MM-DD only if the expiry date is explicit. Otherwise omit date and note the uncertainty in description. Omit unnecessary personal data such as passport numbers. Do not invent missing information. Use string arrays for tags and comments. If preparing repeat exports, assign a stable GUID in id to each document. Save valid JSON only, without Markdown.
+
+In OutlookCanban, open the destination column’s header menu and select Import from JSON. Cards are added to that column.
+
+2. Create a complete register for a board
+
+Read the power-of-attorney documents in [folder path]. Create Authorization-register.json in UTF-8. Use this structure and create one manual card per document:
+
+{"columns":[{"name":"Expiry date not passed","cards":[{"task":"Power of attorney No. 12","description":"File: 12.pdf\nExpiry date: 2026-12-31","date":"2026-12-31","tags":["Powers of attorney"]}]},{"name":"Expiry date passed","cards":[]},{"name":"Needs review","cards":[]}]}
+
+Classify documents by the explicit expiry date. If the date is missing or ambiguous, the start date is in the future, or the file cannot be read, use Needs review and describe why. Keep all three columns, including empty ones. Fill in task or subject, include the source file name, and omit unnecessary personal details. Use YYYY-MM-DD for explicit dates. Save valid JSON only, without Markdown.
+
+In OutlookCanban, select Import from JSON on the board toolbar. Confirmation replaces all columns and cards on the current board. Create a separate board first if you want a separate register.
