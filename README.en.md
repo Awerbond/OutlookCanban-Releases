@@ -11,14 +11,14 @@ Kanban boards and projects inside classic Outlook for Windows. Turn emails into 
 
 **[Download OutlookCanban-Setup.exe](https://github.com/Awerbond/OutlookCanban-Releases/releases/latest/download/OutlookCanban-Setup.exe)** · [All releases](https://github.com/Awerbond/OutlookCanban-Releases/releases) · [Report an issue](https://github.com/Awerbond/OutlookCanban-Releases/issues)
 
-[Requirements](#system-requirements) · [Installation](#installation) · [Quick start](#quick-start) · [Columns](#columns) · [Cards](#cards) · [Search](#search-and-filters) · [Settings](#settings) · [Backups](#backups) · [Updates](#updates) · [Troubleshooting](#troubleshooting)
+[Requirements](#system-requirements) · [Installation](#installation) · [Quick start](#quick-start) · [Projects and boards](#projects-and-boards) · [Columns](#columns) · [Cards](#cards) · [Search](#search-and-filters) · [Settings](#settings) · [Backups](#backups) · [Updates](#updates) · [Troubleshooting](#troubleshooting)
 
 > [!WARNING]
 > Back up your Outlook data and any existing OutlookCanban boards before installing or updating. OutlookCanban is provided as is. The author disclaims liability for consequences of its use to the extent permitted by applicable law. See the [license](LICENSE.md).
 
-![Kanban board with four columns, email cards, manual cards, colored tags, and attachment indicators](images/board.png)
+![Kanban board with four columns, email cards, manual cards, colored tags, and attachment indicators](images/en/board.png)
 
-Screenshots show the Russian interface with sample data. The guide describes the latest public release. Choose English in the add-in settings and restart Outlook to use the English interface.
+Screenshots show the English add-in with its own demo workspace of 24 emails and 12 manual cards. The classic Outlook ribbon and folders follow the host Office language.
 
 ## System requirements
 
@@ -39,7 +39,7 @@ OutlookCanban has been tested with classic Outlook x64 build 14334.20468 using I
 
 The installer does not carry a Windows Authenticode signature. Compare the downloaded file with the SHA-256 in the release notes using `Get-FileHash .\OutlookCanban-Setup.exe -Algorithm SHA256` from its folder in PowerShell. The add-in uses a separate signature check for automatic updates.
 
-![Classic Outlook with the demo message list on the left and Kanban on the right](images/outlook.png)
+![Classic Outlook with demo emails on the left, an open message in the center, and Kanban on the right](images/en/outlook.png)
 
 ## Quick start
 
@@ -50,6 +50,21 @@ The installer does not carry a Windows Authenticode signature. Compare the downl
 5. Drag a finished task to **Done**. Moving a card changes its position on the board while the email stays in its Outlook folder.
 
 Dragging selected emails from Outlook to a board column is available when the current Outlook window supports the drag format. Use the ribbon button or column heading if Outlook does not accept the gesture. The board keeps one card per email.
+
+To send an email straight to a board, right-click it and select **Add to Kanban → project → board → column**. The destination board opens.
+
+![Choosing a project, board, and column in the email context menu](images/en/mail-menu.png)
+
+## Projects and boards
+
+Open **Projects and boards…** above the board. Select a project on the left and one of its boards on the right.
+
+- **New project** opens a form for the name, description, and optional emoji. Edit these in **Properties**. Deleting a project moves its boards to **No project**.
+- **New board** lets you choose a name, project, and optional emoji. The default is **No project**. Boards carried over from earlier versions also appear there.
+- In **Board properties**, change the name or emoji, move the board to a different project, or confirm its deletion.
+- The selector above the pane switches the active board. Each board has its own columns, cards, and tag catalog. You can add a message to several boards once per board.
+
+![Projects and boards management window](images/en/projects.png)
 
 ## Columns
 
@@ -71,6 +86,17 @@ Right-click a column heading and select **Column properties…**. Use the **Colu
 
 Use **New card appearance** to set default tags, emoji, background, and marker color for new cards. **Reset card appearance** clears the column template and field text settings. Select **Save** to apply the changes.
 
+![Column name, heading color, and card count settings](images/en/column.png)
+
+<details>
+<summary>New card template and column field text</summary>
+
+![Default tags, emoji, marker, and background for new cards](images/en/column-defaults.png)
+
+![Per-field color, weight, and visibility for the column](images/en/column-field-text.png)
+
+</details>
+
 ## Cards
 
 ### Email cards and manual cards
@@ -84,7 +110,7 @@ Use **New card appearance** to set default tags, emoji, background, and marker c
 
 When creating a card from the toolbar, choose a destination column. Opening the dialog from a column preselects it. The properties window identifies a standalone task as a **Manual card**. Use **Save** to apply changes or **Cancel** to close.
 
-![Manual card properties with subject, author, date, and description](images/card.png)
+![Manual card properties with subject, author, date, and description](images/en/card.png)
 
 ### Working with cards
 
@@ -100,7 +126,7 @@ When Outlook reports a move, the add-in updates the card’s link. When Outlook 
 
 ### Appearance and tags
 
-![Appearance tab with emoji, marker color, and tag options](images/appearance.png)
+![Appearance tab with emoji, marker color, and tag options](images/en/appearance.png)
 
 - **Emoji** chooses a symbol. Select **No emoji** to remove it.
 - **Marker color…** sets a separate visual marker. **Remove marker** clears it.
@@ -113,9 +139,11 @@ When Outlook reports a move, the add-in updates the card’s link. When Outlook 
 
 Open **Field text** in column or card properties to set the color, weight, and visibility of sender, subject, date, preview, tags, and comment count. A checked box shows the field, an empty box hides it, and a square uses the default. A card can override the column settings.
 
+![Field text and visibility settings for an individual card](images/en/field-text.png)
+
 ### Comments
 
-![Comments tab showing a dated entry and comment actions](images/comments.png)
+![Comments tab showing a dated entry and comment actions](images/en/comments.png)
 
 In the **Comments** tab, select **Add comment**, **Edit**, or **Delete**. Comments display their creation dates. The board shows a comment count and a hover preview. Open card properties to read the full list.
 
@@ -123,7 +151,7 @@ In the **Comments** tab, select **Add comment**, **Edit**, or **Delete**. Commen
 
 Search matches the subject, sender or author, tags, comments, and manual card descriptions. **Esc** clears text in the search box. **Reset** clears the query and filters.
 
-![Filters for column, mailbox, marker color, date range, and tags](images/filters.png)
+![Filters for column, mailbox, marker color, date range, and tags](images/en/filters.png)
 
 | Filter | Effect |
 | --- | --- |
@@ -139,7 +167,7 @@ Choose **Apply** to combine the selected conditions or **Cancel** to close the d
 
 Select **Settings…** on the board toolbar.
 
-![Settings dialog with width, compact cards, automatic updates, optional fields, and backup actions](images/settings.png)
+![Settings dialog with width, compact cards, automatic updates, optional fields, and backup actions](images/en/settings.png)
 
 | Control | Effect |
 | --- | --- |
@@ -149,6 +177,8 @@ Select **Settings…** on the board toolbar.
 | **Manual card background…** | Set the background of manual cards. |
 | **Optional card fields** | Show or hide date and time, preview, paperclip, emoji, marker, tags, and comment count and tooltip. |
 | **Save to JSON…** and **Load from JSON…** | Export and restore board data. |
+| **When an email is deleted** | Choose to convert the card to a manual card or remove it from every board when Outlook confirms deletion. |
+| **Language (after restart)** | Choose System language, Russian, or English. Automatic mode uses English for an English system language and Russian otherwise. Restart Outlook after changing it. Saved names stay as entered. |
 | **Restore defaults** | Reset the display settings. |
 | **Apply** and **Cancel** | Save or discard settings changes. Restoring from JSON requires separate confirmation. |
 
@@ -161,6 +191,8 @@ Select **Settings…** on the board toolbar.
 Board data lives in `%LOCALAPPDATA%\OutlookCanban\board.json`. The previous saved state is stored in `board.json.bak`. A JSON backup can include email subjects, sender names, previews, descriptions, and comments. Keep it in a location with appropriate access. Outlook keeps the original emails and attachments. Manual cards transfer with the backup. Email cards can open the original on another computer only if Outlook can resolve the stored reference.
 
 ## Updates
+
+Keep a separate JSON backup when upgrading from 0.5.5. Changes to the project and board structure are saved in a format that requires OutlookCanban 0.6.0 or later.
 
 - With automatic updates enabled, OutlookCanban checks [GitHub Releases](https://github.com/Awerbond/OutlookCanban-Releases/releases/latest) when Outlook starts. It downloads the installer and verifies the release signature, size, and SHA-256.
 - Installation starts after you close Outlook normally. Wait for it to finish, then reopen Outlook. Turn off automatic updates and click **Apply** to cancel a pending update before installation starts.
@@ -184,18 +216,6 @@ Close Outlook and open **Windows Settings → Apps → Installed apps**. Find **
 | **An update did not install** | Check access to GitHub and the automatic update setting, and close Outlook normally. If necessary, [download the latest installer](https://github.com/Awerbond/OutlookCanban-Releases/releases/latest). |
 
 When reporting an issue, include your OutlookCanban version, Outlook version and bitness, Windows version, steps to reproduce, and the error message. Use sample data in any screenshots. [Report an issue](https://github.com/Awerbond/OutlookCanban-Releases/issues)
-
-## Projects, multiple boards, and language in 0.6.0
-
-This section applies to 0.6.0. Download the installer from the release page.
-
-- **Projects and boards…** opens the management window. A project has a name, description, and optional emoji. A board has a name, project, and optional emoji. New boards default to **No project**. Your existing board also appears there after upgrading. Use the selector above the pane to switch boards.
-- In **Board properties**, select another project or choose **Delete board…** and confirm removal of its cards. Deleting a project moves its boards to **No project**. Outlook keeps your emails.
-- Right-click a message and choose **Add to Kanban → project → board → column**. The add-in opens the destination board. You can keep one card for the same message on each board.
-- In **Settings… → When an email is deleted**, choose whether to convert the card to a manual card or remove it from every board. This applies when Outlook confirms deletion of the original message.
-- In **Settings… → Language**, select **System language**, **Русский**, or **English**, then restart Outlook. Automatic mode uses English for an English system language and Russian otherwise. Existing project, board, column, and tag names stay as saved.
-- **Save to JSON…** exports all projects, boards, and shared settings. **Load from JSON…** replaces them after confirmation. Keep a separate backup before upgrading from 0.5.5, which cannot open the new multi-board format.
-
 
 ## License
 
