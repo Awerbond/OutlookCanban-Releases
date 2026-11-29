@@ -4,7 +4,7 @@
 
 [Русский](README.md) · **English**
 
-A Kanban board inside classic Outlook for Windows. Turn emails into tasks, add standalone cards, and manage work beside your inbox.
+Kanban boards and projects inside classic Outlook for Windows. Turn emails into tasks, add standalone cards, and manage work beside your inbox.
 
 [![Latest release](https://img.shields.io/github/v/release/Awerbond/OutlookCanban-Releases?label=release)](https://github.com/Awerbond/OutlookCanban-Releases/releases/latest)
 [![Windows x64](https://img.shields.io/badge/Windows-x64-0078d4)](#system-requirements)
@@ -18,7 +18,7 @@ A Kanban board inside classic Outlook for Windows. Turn emails into tasks, add s
 
 ![Kanban board with four columns, email cards, manual cards, colored tags, and attachment indicators](images/board.png)
 
-Screenshots show the Russian interface with sample data. The guide describes the latest public release. English interface labels in bold are translations for readers of this guide.
+Screenshots show the Russian interface with sample data. The guide describes the latest public release. Choose English in the add-in settings and restart Outlook to use the English interface.
 
 ## System requirements
 
@@ -65,6 +65,12 @@ The initial columns are **New**, **In progress**, **Waiting**, and **Done**. Cus
 | **Delete column** | If the column contains cards, choose whether to move them to another column or remove them from the board. |
 | Horizontal scrollbar | Scroll to columns that extend beyond the width of the pane. |
 
+### Column properties
+
+Right-click a column heading and select **Column properties…**. Use the **Column** tab to change the name, color, and card count. **Reset header** restores the default color and enables the count while keeping the name.
+
+Use **New card appearance** to set default tags, emoji, background, and marker color for new cards. **Reset card appearance** clears the column template and field text settings. Select **Save** to apply the changes.
+
 ## Cards
 
 ### Email cards and manual cards
@@ -90,7 +96,7 @@ When creating a card from the toolbar, choose a destination column. Opening the 
 | Restore the last removed card | Select **Undo deletion** when it appears above the board. |
 | Read comments | Hover over a card with comments or open its properties. |
 
-When Outlook reports a move, the add-in updates the card’s link. When Outlook confirms deletion, including a move to **Deleted Items**, the card becomes a manual card and keeps its content. Outlook may omit move notifications during synchronization, AutoArchive, and changes made by another client. If the original becomes unavailable, the add-in displays a message when you try to open it.
+When Outlook reports a move, the add-in updates the card’s link. When Outlook confirms deletion, including a move to **Deleted Items**, the add-in converts the card to a manual card or removes it, depending on your settings. Outlook may omit move notifications during synchronization, AutoArchive, and changes made by another client. If the original becomes unavailable, the add-in displays a message when you try to open it.
 
 ### Appearance and tags
 
@@ -102,6 +108,10 @@ When Outlook reports a move, the add-in updates the card’s link. When Outlook 
 - **Create tag** sets a name and color. **Edit tag** changes the tag on all cards that use it.
 - **Delete tag from catalog** removes the tag from the board after confirmation. To remove it from one card, uncheck it in that card’s properties.
 - **Save** applies the changes.
+
+### Field text
+
+Open **Field text** in column or card properties to set the color, weight, and visibility of sender, subject, date, preview, tags, and comment count. A checked box shows the field, an empty box hides it, and a square uses the default. A card can override the column settings.
 
 ### Comments
 
@@ -145,7 +155,7 @@ Select **Settings…** on the board toolbar.
 ## Backups
 
 1. Select **Settings… → Save to JSON…**.
-2. Choose a file location. The backup includes columns, cards, tags, comments, and settings.
+2. Choose a file location. The backup includes all projects, boards, cards, and shared settings.
 3. To restore, select **Load from JSON…**, choose the file, and confirm replacement.
 
 Board data lives in `%LOCALAPPDATA%\OutlookCanban\board.json`. The previous saved state is stored in `board.json.bak`. A JSON backup can include email subjects, sender names, previews, descriptions, and comments. Keep it in a location with appropriate access. Outlook keeps the original emails and attachments. Manual cards transfer with the backup. Email cards can open the original on another computer only if Outlook can resolve the stored reference.
@@ -177,7 +187,7 @@ When reporting an issue, include your OutlookCanban version, Outlook version and
 
 ## Projects, multiple boards, and language in 0.6.0
 
-This section applies to 0.6.0. Check the release page for the version currently available.
+This section applies to 0.6.0. Download the installer from the release page.
 
 - **Projects and boards…** opens the management window. A project has a name, description, and optional emoji. A board has a name, project, and optional emoji. New boards default to **No project**. Your existing board also appears there after upgrading. Use the selector above the pane to switch boards.
 - In **Board properties**, select another project or choose **Delete board…** and confirm removal of its cards. Deleting a project moves its boards to **No project**. Outlook keeps your emails.
