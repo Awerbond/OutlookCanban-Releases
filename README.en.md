@@ -141,6 +141,18 @@ Open **Field text** in column or card properties to set the color, weight, and v
 
 ![Field text and visibility settings for an individual card](images/en/field-text.png)
 
+### Deadlines and creation dates
+
+Open **Deadline** in card properties and enable the date picker. The deadline runs through the end of the selected day in local time. Days remaining appear on the left above the bar and the due date on the right. Each label has its own visibility setting. Choose a bar color on the same tab.
+
+The bar is full with up to 24 hours left, 90% with up to two days left, then 10 percentage points lower per additional day. At 11 days or more it is empty. After the deadline, the label shows zero days.
+
+The add-in records when new cards are created. Check the **Deadline** tab for the timestamp. Excel exports include creation dates and deadlines.
+
+### Moving or copying cards between boards
+
+In the card menu, choose **Move to another board** or **Copy to another board**, then select a project, board, and column. A move keeps the creation timestamp. A copy gets a new timestamp. Tags are matched by name.
+
 ### Comments
 
 ![Comments tab showing a dated entry and comment actions](images/en/comments.png)
@@ -188,6 +200,8 @@ Select **Settings…** on the board toolbar.
 - Excel uses a separate sheet for each column. The export includes cards hidden by search or filters. The suggested file name includes project, board, selected column if applicable, and the local timestamp. Example — `Project_Board_Column_20261129_200000.xlsx`.
 - **Import from JSON…** on the board toolbar replaces the board’s columns, cards, and tag catalog after confirmation. Create a separate board first if you want a separate register.
 - **Import from JSON…** in a column header’s menu appends cards to that column. It keeps the column’s settings and existing cards. A manual card already in another column is copied once into the destination column.
+
+The import progress bar shows how many message links have been checked. OutlookCanban updates links to matching emails. Missing or ambiguous matches become manual cards.
 
 Use an OutlookCanban export or a simple UTF‑8 JSON file. For a column, use `{"cards":[{"task":"Review document","description":"File: example.pdf"}]}`. For a board, use `{"columns":[{"name":"To review","cards":[{"task":"Review document"}]}]}`. Each card needs a **Task** (`task`) or **Subject** (`subject`).
 
