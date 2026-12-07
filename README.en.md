@@ -18,7 +18,14 @@ Kanban boards and projects inside classic Outlook for Windows. Turn emails into 
 
 ![Kanban board with four columns, email cards, manual cards, colored tags, and attachment indicators](images/en/board.png)
 
-Screenshots show version 0.6.0 of the English add-in with its own demo workspace of 24 emails and 12 manual cards. The classic Outlook ribbon and folders follow the host Office language.
+The board and updated dialogs show version 0.6.3 with English demo data. The full Outlook view and some menu examples are from the previous version. The classic Outlook ribbon and folders follow the host Office language.
+
+## What’s new in 0.6.3
+
+- Automatic workspace backups at Outlook startup with a configurable location and file limit.
+- Field and column selection when exporting to Excel, plus a configurable double-click action for email cards.
+- Updated dialog layouts, a destination menu on the ribbon, and an **About the add-in…** window.
+- Overdue bars turn red, creation dates can be edited, and background checks repaint the board less often.
 
 ## System requirements
 
@@ -43,13 +50,13 @@ The installer does not carry a Windows Authenticode signature. Compare the downl
 
 ## Quick start
 
-1. Select one or more emails and choose **Home → Add to Kanban** (**Добавить в Канбан**) to add them to **New**. You can also click a column heading to add the selected emails there.
+1. Select one or more emails and choose **Home → Add to Kanban** (**Добавить в Канбан**) and select the destination project, board, and column from the menu.
 2. Drag a card to **In progress**. The insertion line previews where the card will land. The same gesture reorders cards within a column.
 3. Right-click a card and open **Card properties…** to add an emoji, tag, marker, or comment.
 4. Double-click empty space in a column to create a standalone task.
 5. Drag a finished task to **Done**. Moving a card changes its position on the board while the email stays in its Outlook folder.
 
-Dragging selected emails from Outlook to a board column is available when the current Outlook window supports the drag format. Use the ribbon button or column heading if Outlook does not accept the gesture. The board keeps one card per email.
+Dragging selected emails from Outlook to a board column is available when the current Outlook window supports the drag format. Use the **Add to Kanban** ribbon menu if Outlook does not accept the gesture. The board keeps one card per email.
 
 To send an email straight to a board, right-click it and select **Add to Kanban → project → board → column**. The destination board opens.
 
@@ -73,7 +80,7 @@ The initial columns are **New**, **In progress**, **Waiting**, and **Done**. Cus
 | Control | Action |
 | --- | --- |
 | **Add column** | Enter a name for a new column. |
-| Column heading | Click an expanded heading to add the selected Outlook messages. The count in parentheses shows the number of cards. When searching or filtering, it shows the visible and total counts. |
+| Column heading | The count in parentheses shows the number of cards. When searching or filtering, it shows the visible and total counts. |
 | Drag a heading | Reorder the columns. |
 | Right-click a heading | Create a card in the column, collapse or expand it, rename it, change its color, move it left or right, or delete it. |
 | Collapsed heading | Click the narrow heading to expand it. |
@@ -103,10 +110,10 @@ Use **New card appearance** to set default tags, emoji, background, and marker c
 
 | | Email card | Manual card |
 | --- | --- | --- |
-| **Create** | Use the ribbon, click a column heading, or drag from the Outlook message list | Choose **Create card…**, open a column’s context menu, or double-click empty space in a column |
+| **Create** | Use the ribbon or message context menu, or drag from the Outlook message list | Choose **Create card…**, open a column’s context menu, or double-click empty space in a column |
 | **Fields** | Sender, subject, date or time, email preview, and paperclip if the message has an attachment | Task, subject, date and time, and multiline description |
 | **Appearance** | Styled like the Outlook message list | Light gray by default, with the task and subject in bold. Change the background in settings. |
-| **Double-click or Enter** | Open the original message | Open card properties |
+| **Double-click** | Open the original by default or choose card properties in settings | Open card properties |
 
 When creating a card from the toolbar, choose a destination column. Opening the dialog from a column preselects it. The properties window identifies a standalone task as a **Manual card**. Fill in **Task** or **Subject** to save. Descriptions and comments support line breaks. Use **Cancel** to close.
 
@@ -145,9 +152,11 @@ Open **Field text** in column or card properties to set the color, weight, and v
 
 Open **Deadline** in card properties and enable the date picker. The deadline runs through the end of the selected day in local time. Days remaining appear on the left above the bar and the due date on the right. Each label has its own visibility setting. Choose a bar color on the same tab.
 
-The bar is full with up to 24 hours left, 90% with up to two days left, then 10 percentage points lower per additional day. At 11 days or more it is empty. After the deadline, the label shows zero days.
+The bar is full with up to 24 hours left, 90% with up to two days left, then 10 percentage points lower per additional day. At 11 days or more the bar shows a small fill. At the deadline the bar turns red and the remaining time shows zero days.
 
-The add-in records when new cards are created. Check the **Deadline** tab for the timestamp. Excel exports include creation dates and deadlines.
+The add-in records when new cards are created. View or edit the timestamp on the **Deadline** tab. Excel exports include creation dates and deadlines.
+
+![Deadline and creation date settings](images/en/deadline.png)
 
 ### Moving or copying cards between boards
 
@@ -177,9 +186,9 @@ Choose **Apply** to combine the selected conditions or **Cancel** to close the d
 
 ## Settings
 
-Select **Settings…** on the board toolbar.
+Select **Settings…** just before **About the add-in…** on the board toolbar. Choose **General**, **Display**, or **Backup** in the sidebar. **About the add-in…** shows the installed version and links to the author, project, and releases.
 
-![Settings dialog with width, compact cards, automatic updates, optional fields, and backup actions](images/en/settings.png)
+![General settings and left-hand navigation](images/en/settings.png)
 
 | Control | Effect |
 | --- | --- |
@@ -191,15 +200,20 @@ Select **Settings…** on the board toolbar.
 | **Save to JSON…** and **Load from JSON…** | Export and restore board data. |
 | **When an email is deleted** | Choose to convert the card to a manual card or remove it from every board when Outlook confirms deletion. |
 | **Language (after restart)** | Choose System language, Russian, or English. Automatic mode uses English for an English system language and Russian otherwise. Restart Outlook after changing it. Saved names stay as entered. |
-| **Restore defaults** | Reset the display settings. |
+| **Double-click an email card** | Opens the original email or card properties. If set to card properties, choose **Open email** in the card menu. Enter opens the original email for an email card and properties for a manual card. |
+| **Restore defaults** | Reset add-in settings. |
 | **Apply** and **Cancel** | Save or discard settings changes. Restoring from JSON requires separate confirmation. |
+
+![About the add-in dialog](images/en/about.png)
 
 ## Export and import
 
 - Use **Export** next to **Projects and boards…** for the current board, or use it in the column header’s context menu for one column. Choose **To Excel…** or **To JSON…**.
-- Excel uses a separate sheet for each column. The export includes cards hidden by search or filters. The suggested file name includes project, board, selected column if applicable, and the local timestamp. Example — `Project_Board_Column_20261129_200000.xlsx`.
+- When exporting a board to Excel, choose which columns to include. Each selected column gets a worksheet. When exporting one column, choose which card fields to include. All choices are selected by default. The export includes cards hidden by search or filters. The suggested file name includes project, board, selected column if applicable, and the local timestamp. Example — `Project_Board_Column_20261129_200000.xlsx`.
 - **Import from JSON…** on the board toolbar replaces the board’s columns, cards, and tag catalog after confirmation. Create a separate board first if you want a separate register.
 - **Import from JSON…** in a column header’s menu appends cards to that column. It keeps the column’s settings and existing cards. A manual card already in another column is copied once into the destination column.
+
+![Selecting card fields for Excel export](images/en/excel.png)
 
 The import progress bar shows how many message links have been checked. OutlookCanban updates links to matching emails. Missing or ambiguous matches become manual cards.
 
@@ -212,9 +226,13 @@ Use an OutlookCanban export or a simple UTF‑8 JSON file. For a column, use `{"
 
 ## Backups
 
-1. Select **Settings… → Save to JSON…**.
+1. Select **Settings… → Backup → Save to JSON…**.
 2. Choose a file location. The backup includes all projects, boards, cards, and shared settings.
 3. To restore, select **Load from JSON…**, choose the file, and confirm replacement.
+
+For automatic backups, select **Save a backup when Outlook starts**. Each startup creates a timestamped JSON file. The default folder is **Documents → OutlookCanban**. Use **Choose folder…** to change it. To limit disk usage, select **Keep at most**, enter a file count, and click **Apply**. The oldest automatic copies are removed after the new backup has been saved. Manual exports are outside this limit.
+
+![Automatic backup and retention settings](images/en/backup.png)
 
 Board data lives in `%LOCALAPPDATA%\OutlookCanban\board.json`. The previous saved state is stored in `board.json.bak`. A JSON backup can include email subjects, sender names, previews, descriptions, and comments. Keep it in a location with appropriate access. Outlook keeps the original emails and attachments. Manual cards transfer with the backup. Email cards can open the original on another computer only if Outlook can resolve the stored reference.
 
@@ -238,7 +256,7 @@ Close Outlook and open **Windows Settings → Apps → Installed apps**. Find **
 | **Ribbon button is missing** | Open **Mail** in classic Outlook x64. Check **File → Options → Add-ins → Manage COM Add-ins → Go**. If Outlook disabled the add-in, check **Disabled Items** and restart Outlook. |
 | **Setup says Outlook is open** | Close Outlook and any separate message windows. Wait for the process to exit and rerun setup. |
 | **Setup requires .NET Framework** | Install the **Runtime** and rerun setup. [Microsoft .NET downloads](https://dotnet.microsoft.com/en-us/download/dotnet-framework/net48) |
-| **Email drag and drop does not work** | Select the email and choose **Add to Kanban** or click the destination column heading. |
+| **Email drag and drop does not work** | Select the email and choose **Add to Kanban** and select the destination column. |
 | **Cards are missing** | Check the search query, filters, and collapsed columns. **Reset** clears the search and filters. |
 | **The original email does not open** | Check access to its Outlook folder, mailbox, or archive. Card properties still open from the context menu. |
 | **An update did not install** | Check access to GitHub and the automatic update setting, and close Outlook normally. If necessary, [download the latest installer](https://github.com/Awerbond/OutlookCanban-Releases/releases/latest). |
