@@ -18,9 +18,14 @@ Kanban boards and projects inside classic Outlook for Windows. Turn emails into 
 
 ![Kanban board with four columns, email cards, manual cards, colored tags, and attachment indicators](images/en/board.png)
 
-The board and updated dialogs show version 0.6.3 with English demo data. The full Outlook view and some menu examples are from the previous version. The classic Outlook ribbon and folders follow the host Office language.
+The board and updated dialogs show version 0.6.4 with English demo data. The full Outlook view and some menu examples are from the previous version. The classic Outlook ribbon and folders follow the host Office language.
 
-## What’s new in 0.6.3
+## New in 0.6.4
+
+- A workspace-wide card archive with search, filters, editing, batch restore, and batch deletion.
+- Archive exchange in Excel and JSON, an adaptive toolbar, and a manual update check.
+
+## Features added in 0.6.3
 
 - Automatic workspace backups at Outlook startup with a configurable location and file limit.
 - Field and column selection when exporting to Excel, plus a configurable double-click action for email cards.
@@ -168,6 +173,22 @@ In the card menu, choose **Move to another board** or **Copy to another board**,
 
 In the **Comments** tab, select **Add comment**, **Edit**, or **Delete**. Comments display their creation dates. The board shows a comment count and a hover preview. Open card properties to read the full list.
 
+## Archive
+
+Select **Archive** to the right of **Projects and boards…**. The table shows when cards were archived, their original project, board and column, contents, tags, and comments. Search, filter by project, board or card type, and select column headers to sort. Choose **Back to board** to return.
+
+- Choose **Move to archive** in the card menu. Removing a card from the board also offers a choice between archiving and permanent deletion. Outlook retains the original email.
+- Select one or more rows with Ctrl or Shift to restore or delete them. Restore returns the selected cards to one column. If a duplicate exists, the entire restore is cancelled. Select one row to edit it.
+- **Export archive** exports all entries to Excel or JSON. **Import from JSON…** adds entries from an archive export and skips duplicates. A full workspace backup includes the archive.
+
+![Archive table with filters and actions](images/en/archive.png)
+
+## Compact layout
+
+On a narrow or short pane, the toolbar automatically shows the board selector and a **☰** command menu. Card heights follow their contents. Compact cards show one preview line. Open card properties to read the full text.
+
+![Compact board with command menu](images/en/compact.png)
+
 ## Search and filters
 
 Search matches the subject, sender or task, tags, comments, and manual card descriptions. **Esc** clears text in the search box. **Reset** clears the query and filters.
@@ -242,6 +263,7 @@ Keep a separate JSON backup when upgrading from 0.5.5. Changes to the project an
 
 - With automatic updates enabled, OutlookCanban checks [GitHub Releases](https://github.com/Awerbond/OutlookCanban-Releases/releases/latest) when Outlook starts. It downloads the installer and verifies the release signature, size, and SHA-256.
 - Installation starts after you close Outlook normally. Wait for it to finish, then reopen Outlook. Turn off automatic updates and click **Apply** to cancel a pending update before installation starts.
+- To check now, go to **Settings… → Backup → Check for updates**. If a new release is available, confirm the download and installation. OutlookCanban verifies the installer and closes Outlook before installing.
 - To update manually, close Outlook and run the [latest installer](https://github.com/Awerbond/OutlookCanban-Releases/releases/latest/download/OutlookCanban-Setup.exe). Setup preserves your board.
 - Upgrading from 0.5.0 or earlier requires a manual install the first time.
 
