@@ -20,7 +20,12 @@ Kanban boards and projects inside classic Outlook for Windows. Turn emails into 
 
 The board and updated dialogs show version 0.6.4 with English demo data. The full Outlook view and some menu examples are from the previous version. The classic Outlook ribbon and folders follow the host Office language.
 
-## New in 0.6.4
+## New in 0.6.5
+
+- Cards can be dragged into empty columns.
+- Headings and buttons fit better on narrow panes. Compact cards enables the ☰ menu and hides column scrollbars.
+
+## Features added in 0.6.4
 
 - A workspace-wide card archive with search, filters, editing, batch restore, and batch deletion.
 - Archive exchange in Excel and JSON, an adaptive toolbar, and a manual update check.
@@ -185,7 +190,7 @@ Select **Archive** to the right of **Projects and boards…**. The table shows w
 
 ## Compact layout
 
-On a narrow or short pane, the toolbar automatically shows the board selector and a **☰** command menu. Card heights follow their contents. Compact cards show one preview line. Open card properties to read the full text.
+Enable **Settings → Display → Compact cards** to show the **☰** menu and hide column scrollbars. Mouse-wheel scrolling remains available. In regular mode toolbar buttons wrap onto additional rows. Card heights follow their contents. Compact cards show one preview line. Open card properties to read the full text.
 
 ![Compact board with command menu](images/en/compact.png)
 
